@@ -13,7 +13,7 @@ export const generateChatResponse = async (userMessage: string): Promise<string>
   }
 
   // Ollama model to use locally
-  const MODEL_NAME = 'deepseek-r1:8b'; // CAMBIADO a 8b
+  const MODEL_NAME = 'deepseek-r1'; // CAMBIADO a 'deepseek-r1'
   const OLLAMA_API_URL = 'http://localhost:11434/api/generate';
 
   try {
@@ -52,7 +52,7 @@ export const generateChatResponse = async (userMessage: string): Promise<string>
 
     // Provide a more specific message if Ollama might not be running
     if (error.message.includes('Failed to fetch')) {
-        return 'Lo siento, no puedo conectar con Ollama. Asegúrate de que Ollama esté instalado, ejecutándose localmente en http://localhost:11434 y el modelo deepseek-r1:8b esté disponible (ej: ollama pull deepseek-r1:8b).'; // Actualizado el mensaje de error
+        return 'Lo siento, no puedo conectar con Ollama. Asegúrate de que Ollama esté instalado, ejecutándose localmente en http://localhost:11434 y el modelo deepseek-r1 esté disponible (ej: ollama pull deepseek-r1).'; // Actualizado el mensaje de error para deepseek-r1
     }
     return 'Lo siento, hubo un error al procesar tu solicitud con Ollama. Por favor, inténtalo de nuevo más tarde.';
   }
