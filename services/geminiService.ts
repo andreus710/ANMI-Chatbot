@@ -1,11 +1,9 @@
-import { GoogleGenAI, GenerateContentResponse } from '@google/genai';
 import { BDADMI_TEXT, SYSTEM_INSTRUCTION, EMERGENCY_KEYWORDS } from '../constants';
 
-// Initialize Gemini API client (API_KEY is assumed to be available from process.env)
-// A new instance is created on each call to ensure the latest API key is used if it changes.
+// Initialize Ollama API client (no API key needed, runs locally)
 
 export const generateChatResponse = async (userMessage: string): Promise<string> => {
-  // Check for emergency keywords first, before calling Gemini
+  // Check for emergency keywords first, before calling Ollama
   const lowerCaseMessage = userMessage.toLowerCase();
   for (const keyword of EMERGENCY_KEYWORDS) {
     if (lowerCaseMessage.includes(keyword)) {
@@ -14,44 +12,48 @@ export const generateChatResponse = async (userMessage: string): Promise<string>
     }
   }
 
-  // The prompt mentions 'Fast AI responses' and model 'gemini-2.5-flash-lite',
-  // and then later 'gemini-1.5-flash' for the RAG part.
-  // We'll use 'gemini-2.5-flash' as it's a current, fast model suitable for this task.
-  const MODEL_NAME = 'gemini-2.5-flash';
+  // Ollama model to use locally
+  const MODEL_NAME = 'deepseek-r1:1.5b';
+  const OLLAMA_API_URL = 'http://localhost:11434/api/generate';
 
   try {
-    // Create a new GoogleGenAI instance right before making an API call
-    // The API key is expected to be available via process.env.API_KEY
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    // Combine system instruction, RAG context, and user message for Ollama
+    const fullPrompt = `${SYSTEM_INSTRUCTION}\n\nCONTEXTO: ${BDADMI_TEXT}\n\nPREGUNTA: ${userMessage}`;
 
-    const prompt = `CONTEXTO: ${BDADMI_TEXT}\n\nPREGUNTA: ${userMessage}`;
-
-    const response: GenerateContentResponse = await ai.models.generateContent({
-      model: MODEL_NAME,
-      contents: prompt,
-      config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
-        // Using `maxOutputTokens` with `thinkingBudget` to ensure some output
-        // The effective token limit for the response is `maxOutputTokens` minus the `thinkingBudget`.
-        maxOutputTokens: 500, // Reasonable limit for a chat response
-        thinkingConfig: { thinkingBudget: 50 }, // Reserve some tokens for thinking
-        temperature: 0.7, // Moderate creativity for chat
-        topP: 0.95,
-        topK: 64,
+    const response = await fetch(OLLAMA_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
       },
+      body: JSON.stringify({
+        model: MODEL_NAME,
+        prompt: fullPrompt,
+        stream: false, // Get the full response at once
+      }),
     });
 
-    const textOutput = response.text;
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.error('Error calling Ollama API:', errorData);
+      throw new Error(`Ollama API error: ${errorData.error || response.statusText}`);
+    }
+
+    const data = await response.json();
+    const textOutput = data.response; // Ollama's response is in the 'response' field
+
     if (textOutput) {
       return textOutput;
     } else {
-      console.warn("Gemini API returned an empty response.");
+      console.warn("Ollama API returned an empty response.");
       return 'Lo siento, no pude generar una respuesta en este momento. Por favor, inténtalo de nuevo.';
     }
   } catch (error: any) {
-    console.error('Error calling Gemini API:', error);
+    console.error('Error connecting to Ollama API:', error);
 
-    // General error message for API issues
-    return 'Lo siento, hubo un error al procesar tu solicitud. Por favor, inténtalo de nuevo más tarde.';
+    // Provide a more specific message if Ollama might not be running
+    if (error.message.includes('Failed to fetch')) {
+        return 'Lo siento, no puedo conectar con Ollama. Asegúrate de que Ollama esté instalado, ejecutándose localmente en http://localhost:11434 y el modelo deepseek-r1:1.5b esté disponible (ej: ollama pull deepseek-r1:1.5b).';
+    }
+    return 'Lo siento, hubo un error al procesar tu solicitud con Ollama. Por favor, inténtalo de nuevo más tarde.';
   }
 };
