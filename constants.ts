@@ -1,3 +1,4 @@
+
 // Mock content from 'bdadmi.pdf'. In a real application, this would be loaded from a backend.
 // This content is specifically designed to provide information about child nutrition for 6-12 months.
 export const BDADMI_TEXT = `
@@ -90,14 +91,10 @@ export const PROJECT_INTRODUCTION_TEXT = `
   
   <p class="mb-4 leading-relaxed">En ANMI, entendemos que la nutrición de tu bebé entre los 6 y 12 meses es un pilar fundamental para su crecimiento y desarrollo saludable. Nuestro chatbot está diseñado con la misión de ser tu aliado confiable, ofreciéndote información precisa y de fácil acceso, siempre basada en las últimas recomendaciones del <strong class="text-primary font-semibold">Ministerio de Salud del Perú (MINSA)</strong>.</p>
   
-  <img src="https://via.placeholder.com/600x350/4ade80/ffffff?text=Beb%C3%A9+saludable+comiendo" alt="Bebé saludable comiendo" class="w-full h-auto rounded-lg shadow-md my-6"/>
-
   <p class="mb-4 leading-relaxed">Con ANMI, puedes resolver tus dudas sobre una amplia gama de temas: desde el momento ideal para introducir los primeros alimentos sólidos, hasta la importancia vital de nutrientes clave como el hierro en la prevención y combate de la anemia. Sabemos que este es un desafío común, y estamos aquí para guiarte.</p>
   
   <p class="mb-4 leading-relaxed">Nuestro enfoque prioriza la promoción de <strong class="text-primary font-semibold">alimentos locales y nutritivos</strong>, destacando la importancia de la <strong class="text-primary font-semibold">sangrecita y el bazo</strong> por su alto contenido de hierro de fácil absorción. Creemos en empoderar a los padres con conocimiento práctico para nutrir a sus hijos de la mejor manera.</p>
 
-  <img src="https://via.placeholder.com/600x350/4ade80/ffffff?text=Alimentos+peruanos+para+beb%C3%A9s" alt="Alimentos peruanos nutritivos para bebés" class="w-full h-auto rounded-lg shadow-md my-6"/>
-  
   <p class="font-bold text-primary leading-relaxed">¿Cómo funciona?</p>
   <ul class="list-disc list-inside space-y-2 mb-4 pl-4 leading-relaxed">
     <li>Simplemente ingresa la edad de tu bebé en meses (entre 6 y 12).</li>
