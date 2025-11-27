@@ -1,5 +1,0 @@
-{
-  "name": "ANMI: Asesor de Nutrición Infantil",
-  "description": "ANMI es un chatbot de nutrición infantil (6-12 meses) para padres en Perú. Proporciona respuestas basadas exclusivamente en un documento de conocimiento predefinido, con una interfaz de usuario receptiva y amigable.",
-  "requestFramePermissions": []
-}
