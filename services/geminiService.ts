@@ -1,8 +1,8 @@
 import { GoogleGenAI, GenerateContentResponse } from '@google/genai';
 import { BDADMI_TEXT, SYSTEM_INSTRUCTION, EMERGENCY_KEYWORDS } from '../constants';
 
-// Initialize Gemini API client (API_KEY is assumed to be available from process.env)
-// A new instance is created on each call to ensure the latest API key is used if it changes.
+// Initialize Gemini API client
+// The API key is injected via vite.config.ts define from the .env file
 
 export const generateChatResponse = async (userMessage: string): Promise<string> => {
   // Check for emergency keywords first, before calling Gemini
@@ -14,15 +14,20 @@ export const generateChatResponse = async (userMessage: string): Promise<string>
     }
   }
 
-  // The prompt mentions 'Fast AI responses' and model 'gemini-2.5-flash-lite',
-  // and then later 'gemini-1.5-flash' for the RAG part.
-  // We'll use 'gemini-2.5-flash' as it's a current, fast model suitable for this task.
+  // Using 'gemini-2.5-flash' for fast, efficient responses
   const MODEL_NAME = 'gemini-2.5-flash';
 
   try {
+    const apiKey = process.env.API_KEY;
+    
+    // Explicit check to ensure .env is connecting correctly
+    if (!apiKey) {
+      console.error("❌ Error Crítico: No se encontró la API KEY. Asegúrate de tener un archivo .env con GEMINI_API_KEY definido.");
+      return 'Error de configuración: No se pudo conectar con la API (Clave no encontrada).';
+    }
+
     // Create a new GoogleGenAI instance right before making an API call
-    // The API key is expected to be available via process.env.API_KEY
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: apiKey });
 
     const prompt = `CONTEXTO: ${BDADMI_TEXT}\n\nPREGUNTA: ${userMessage}`;
 
@@ -31,11 +36,12 @@ export const generateChatResponse = async (userMessage: string): Promise<string>
       contents: prompt,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
-        // Using `maxOutputTokens` with `thinkingBudget` to ensure some output
-        // The effective token limit for the response is `maxOutputTokens` minus the `thinkingBudget`.
-        maxOutputTokens: 500, // Reasonable limit for a chat response
-        thinkingConfig: { thinkingBudget: 50 }, // Reserve some tokens for thinking
-        temperature: 0.7, // Moderate creativity for chat
+        // Config optimization for Gemini 2.5 Flash
+        maxOutputTokens: 500, 
+        // Set thinkingBudget to 0 to disable "thinking" process for faster direct responses
+        // A budget of 50 is too low for effective thinking and consumes tokens unnecessarily
+        thinkingConfig: { thinkingBudget: 0 }, 
+        temperature: 0.7, 
         topP: 0.95,
         topK: 64,
       },
@@ -50,8 +56,12 @@ export const generateChatResponse = async (userMessage: string): Promise<string>
     }
   } catch (error: any) {
     console.error('Error calling Gemini API:', error);
+    
+    // Check for specific error types (like 403/401) to hint at key issues
+    if (error.toString().includes('401') || error.toString().includes('403')) {
+       return 'Error de autenticación con Gemini. Por favor verifica que tu API KEY sea válida.';
+    }
 
-    // General error message for API issues
     return 'Lo siento, hubo un error al procesar tu solicitud. Por favor, inténtalo de nuevo más tarde.';
   }
 };
