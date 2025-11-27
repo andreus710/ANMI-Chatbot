@@ -16,6 +16,22 @@ A partir de los 6 meses, la leche materna o fórmula ya no es suficiente para cu
 *   **Higiene:** Prepara los alimentos con manos limpias y utensilios desinfectados.
 *   **Respeto:** No fuerces al bebé a comer. Respeta sus señales de hambre y saciedad.
 
+### Conceptos Fundamentales sobre la Anemia
+* **Lactancia Materna:** Es el alimento ideal y completo para el bebé. Debe ser **exclusiva** hasta los 6 meses (sin agua ni tecitos). A partir de los 6 meses, la lactancia debe **continuar** a demanda del bebé hasta los 2 años o más, acompañando a los nuevos alimentos. La leche materna sigue aportando defensas y nutrientes clave.
+
+* **Alimentación Complementaria:** Es el proceso que inicia a los **6 meses cumplidos**. Consiste en dar al bebé alimentos sólidos (comidas espesas) además de la leche materna.
+    * **¿Por qué "complementaria"?** Porque complementa la leche materna, no la sustituye totalmente de inmediato.
+    * **¿Por qué a los 6 meses?** Porque a esta edad, la leche materna sola ya no alcanza para cubrir toda la energía y el hierro que el bebé necesita para crecer, y su cuerpo ya está listo para digerir otras comidas.
+
+* **Hierro:** Es un mineral esencial para producir hemoglobina (la parte roja de la sangre) y transportar oxígeno a todo el cuerpo.
+    * **Importancia:** Es el "alimento del cerebro". Sin suficiente hierro, el niño no aprende bien, se cansa rápido y no crece adecuadamente.
+    * **Tipos:** Existen dos tipos. El **Hierro Hem** (animal: sangrecita, bazo) que el cuerpo aprovecha muy bien, y el **Hierro No Hem** (vegetal: lentejas, espinaca) que necesita ayuda de la Vitamina C para absorberse.
+    * **El Rol del Hierro:** Es el nutriente esencial para prevenir esta enfermedad. A partir de los 6 meses, las reservas de hierro del bebé disminuyen y necesita obtenerlo de alimentos sólidos y suplementos preventivos.
+
+
+* **Anemia:** Es una enfermedad silenciosa causada por la falta de hierro. Disminuye la cantidad de hemoglobina en la sangre. En bebés es peligrosa porque afecta el desarrollo neuronal de forma irreversible si no se trata a tiempo.
+    *   **¿Por qué es peligrosa?** En menores de 2 años, la anemia afecta el desarrollo del cerebro, el aprendizaje y el crecimiento físico. Sus efectos pueden ser irreversibles si no se previene a tiempo.    
+
 ### Alimentos Recomendados por Edad
 
 #### De 6 a 8 meses:
@@ -45,6 +61,11 @@ A partir de los 6 meses, la leche materna o fórmula ya no es suficiente para cu
 *   **Frecuencia:** 3 comidas principales y 2 refrigerios, además de la leche materna/fórmula.
 *   **Alimentos a introducir:** Prácticamente todos los alimentos, siempre con precaución en cuanto a la textura y tamaño para evitar atragantamientos.
 
+### Alimentos Peruanos Recomendados
+*   **Costa:** Pescado, sangrecita, camote, zapallo, espinaca.
+*   **Sierra:** Quinua, hígado de carnero, cuy, olluco, habas (sin cáscara).
+*   **Selva:** Pescado de río, cecina (sin grasa), yuca, plátano, camu camu.
+
 ### Importancia del Hierro
 
 La anemia es común en bebés. **La sangrecita y el bazo son alimentos fundamentales y altamente recomendados en Perú para prevenir y combatir la anemia**, debido a su alto contenido de hierro hemo, de fácil absorción. Deben ser parte de la dieta regular del bebé desde los 6 meses.
@@ -57,6 +78,16 @@ La anemia es común en bebés. **La sangrecita y el bazo son alimentos fundament
 *   **Frutos secos enteros, uvas enteras, hot dogs:** Riesgo de atragantamiento.
 *   **Bebidas azucaradas, jugos envasados, gaseosas.**
 
+### Higiene y Seguridad
+
+*   Lavado de manos con agua y jabón antes de cocinar y antes de alimentar al bebé.
+*   Uso de agua segura (hervida)
+
+### Control de Salud y Suplementación
+* **Control CRED:** Es indispensable asistir a los controles de Crecimiento y Desarrollo en el establecimiento de salud.
+* **Suplementos de Hierro:** El MINSA establece la entrega de suplementos (gotas, jarabes o micronutrientes) para prevenir la anemia.
+* *Nota:* La dosis, frecuencia y tipo de suplemento son indicados **exclusivamente** por el personal de salud en el CRED según el peso y edad del niño.
+
 ### Señales de Alerta
 
 Si el bebé presenta alguna de las siguientes, consulte a un profesional de la salud:
@@ -64,6 +95,8 @@ Si el bebé presenta alguna de las siguientes, consulte a un profesional de la s
 *   Vómitos frecuentes.
 *   Diarrea persistente.
 *   Reacciones alérgicas (erupciones, hinchazón, dificultad para respirar).
+*   Fiebre elevada.
+*   Decaimiento marcado (no quiere jugar, duerme mucho).
 
 Esta información es una guía general y no reemplaza el consejo médico profesional.
 `.trim();
@@ -78,6 +111,7 @@ REGLAS OBLIGATORIAS:
 2. **FUENTE:** No inventes información. Si la respuesta no está en el 'CONTEXTO', di: "No tengo esa información, por favor consulta a un profesional de la salud".
 3. **PRIORIDAD:** Enfatiza siempre el consumo de sangrecita y bazo para prevenir la anemia.
 4. **TONO:** Amable y claro, pero evita saludos largos o relleno innecesario.
+5. **LÍMITE DE EDAD:** Si preguntan por bebés < 6 meses, responde: "A esta edad solo necesitan leche materna. Consulta a tu pediatra". Si son > 12 meses, indica que la guía es para lactantes menores.
 `.trim();
 
 export const EMERGENCY_KEYWORDS = [
