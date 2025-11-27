@@ -27,15 +27,15 @@ const ChatScreen: React.FC<ChatScreenProps> = ({ userProfile, messages, onSendMe
     };
 
     return (
-        <div className="flex flex-col h-[calc(100vh-64px)] bg-bgLight dark:bg-bgDark relative">
+        <div className="flex flex-col h-full bg-bgLight dark:bg-bgDark">
+            {/* Messages Area - Flex Grow to take available space */}
             <div
                 ref={chatContainerRef}
-                className="flex-1 overflow-y-auto px-4 py-6 pb-24"
-                style={{ scrollBehavior: 'smooth' }}
+                className="flex-1 overflow-y-auto px-4 py-6 scroll-smooth"
             >
                 <div className="max-w-4xl mx-auto">
                     {messages.length === 0 && (
-                        <div className="flex flex-col items-center justify-center h-full text-center py-12">
+                        <div className="flex flex-col items-center justify-center min-h-[50vh] text-center py-8">
                             <Logo size="xl" className="mb-6 opacity-80" />
                             <h2 className="text-2xl font-bold text-primary mb-2">
                                 ¡Hola! Soy ANMI
@@ -59,7 +59,8 @@ const ChatScreen: React.FC<ChatScreenProps> = ({ userProfile, messages, onSendMe
                 </div>
             </div>
 
-            <div className="absolute bottom-0 left-0 right-0 p-4 bg-bgLight dark:bg-bgDark">
+            {/* Input Area - Fixed at bottom of flex container */}
+            <div className="flex-shrink-0 p-4 bg-white dark:bg-cardDark border-t border-gray-200 dark:border-gray-700">
                 <div className="max-w-4xl mx-auto">
                     <ChatInput
                         onSendMessage={handleSend}

@@ -10,7 +10,7 @@ export const generateChatResponse = async (userMessage: string): Promise<string>
   for (const keyword of EMERGENCY_KEYWORDS) {
     if (lowerCaseMessage.includes(keyword)) {
       // Use Tailwind class for styling the alert message in the UI
-      return '🚨 ALERTA: Esto puede ser una emergencia. Llama al 113 (MINSA) o acude a un centro de salud. No puedo dar consejos médicos.';
+      return '<span class="text-alertRed font-bold">🚨 ALERTA: Esto puede ser una emergencia. Llama al 113 (MINSA) o acude a un centro de salud. No puedo dar consejos médicos.</span>';
     }
   }
 

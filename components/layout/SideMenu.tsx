@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Logo from '../ui/Logo';
 import Button from '../ui/Button';
@@ -116,7 +117,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
                                         <p className="text-sm font-medium text-textDark dark:text-textLight truncate group-hover:text-primary">
                                             {session.preview}
                                         </p>
-                                        <p className="text-xs text-textLight dark:text-gray-500">
+                                        <p className="text-xs text-gray-500 dark:text-gray-400">
                                             {new Date(session.date).toLocaleDateString()}
                                         </p>
                                     </button>

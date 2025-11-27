@@ -23,6 +23,7 @@ const App: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<AppScreen>('loading');
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // Theme state
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     const savedTheme = localStorage.getItem('theme');
     return savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -61,6 +62,10 @@ const App: React.FC = () => {
       localStorage.setItem('theme', 'light');
     }
   }, [isDarkMode]);
+
+  const toggleTheme = () => {
+    setIsDarkMode(!isDarkMode);
+  };
 
   // Handle loading complete
   const handleLoadingComplete = () => {
@@ -192,6 +197,7 @@ const App: React.FC = () => {
   const currentMessages = chatSessions.find(s => s.id === currentSessionId)?.messages || [];
 
   // Render different screens
+  // We use h-[100dvh] (dynamic viewport height) to ensure full screen fit on mobile
   const renderScreen = () => {
     switch (currentScreen) {
       case 'loading':
@@ -199,7 +205,7 @@ const App: React.FC = () => {
 
       case 'welcome':
         return (
-          <div className="min-h-screen flex flex-col">
+          <div className="h-[100dvh] flex flex-col overflow-y-auto">
             <WelcomeScreen onStartChat={handleStartChat} />
             <Footer onAboutClick={handleAboutClick} />
           </div>
@@ -207,17 +213,24 @@ const App: React.FC = () => {
 
       case 'terms':
         return (
-          <>
-            <WelcomeScreen onStartChat={handleStartChat} />
+          <div className="h-[100dvh] flex flex-col overflow-hidden relative">
+            <div className="flex-1 overflow-y-auto">
+                <WelcomeScreen onStartChat={handleStartChat} />
+            </div>
             <TermsModal isOpen={true} onAccept={handleTermsAccept} />
-          </>
+          </div>
         );
 
       case 'chat':
         return userProfile ? (
-          <div className="min-h-screen flex flex-col">
-            <Header onMenuClick={() => setIsMenuOpen(true)} />
-            <div className="flex-1 overflow-hidden relative flex flex-col">
+          <div className="h-[100dvh] flex flex-col overflow-hidden">
+            <Header 
+                onMenuClick={() => setIsMenuOpen(true)} 
+                isDarkMode={isDarkMode}
+                onToggleTheme={toggleTheme}
+            />
+            {/* Flex-1 ensures chat takes all remaining space, overflow-hidden keeps scroll internal */}
+            <div className="flex-1 overflow-hidden relative flex flex-col min-h-0">
               <ChatScreen
                 userProfile={userProfile}
                 messages={currentMessages}
@@ -225,16 +238,15 @@ const App: React.FC = () => {
                 isLoading={isLoadingResponse}
               />
             </div>
-            {/* Footer added to chat screen as requested */}
-            <Footer onAboutClick={handleAboutClick} />
           </div>
         ) : null;
 
       case 'about':
         return (
-          <div className="min-h-screen flex flex-col">
-            <AboutScreen onClose={handleAboutClose} />
-            <Footer onAboutClick={handleAboutClick} />
+          <div className="h-[100dvh] flex flex-col overflow-hidden">
+            <div className="flex-1 overflow-y-auto">
+                <AboutScreen onClose={handleAboutClose} />
+            </div>
           </div>
         );
 
