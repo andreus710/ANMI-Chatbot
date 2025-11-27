@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Send } from 'lucide-react';
 
 interface ChatInputProps {
     onSendMessage: (message: string) => void;
@@ -14,11 +15,12 @@ const ChatInput: React.FC<ChatInputProps> = ({
     const [message, setMessage] = useState('');
     const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-    // Auto-resize textarea
     useEffect(() => {
         if (textareaRef.current) {
             textareaRef.current.style.height = 'auto';
-            textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 120)}px`;
+            const scrollHeight = textareaRef.current.scrollHeight;
+            textareaRef.current.style.height = `${Math.min(scrollHeight, 120)}px`;
+            textareaRef.current.style.overflowY = scrollHeight > 120 ? 'auto' : 'hidden';
         }
     }, [message]);
 
@@ -39,7 +41,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
     };
 
     return (
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-cardDark border-t border-gray-200 dark:border-gray-700 p-4">
+        <form onSubmit={handleSubmit} className="w-full">
             <div className="flex items-end gap-2 max-w-4xl mx-auto">
                 <textarea
                     ref={textareaRef}
@@ -58,7 +60,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
             focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
             disabled:opacity-50 disabled:cursor-not-allowed
             transition-all duration-200
-            max-h-[120px] overflow-y-auto
+            max-h-[120px]
           "
                 />
                 <button
@@ -76,20 +78,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
           "
                     aria-label="Enviar mensaje"
                 >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    >
-                        <line x1="22" y1="2" x2="11" y2="13"></line>
-                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                    </svg>
+                    <Send className="h-5 w-5" />
                 </button>
             </div>
         </form>

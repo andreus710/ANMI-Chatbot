@@ -7,7 +7,6 @@ interface LoadingScreenProps {
 
 const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
   useEffect(() => {
-    // Exactly 3 seconds as per requirements
     const timer = setTimeout(() => {
       onLoadingComplete();
     }, 3000);
@@ -25,7 +24,6 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
         Tu asistente de nutrición infantil
       </p>
 
-      {/* Loading spinner */}
       <div className="mt-8 flex space-x-2">
         <div className="w-3 h-3 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
         <div className="w-3 h-3 bg-primary rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>

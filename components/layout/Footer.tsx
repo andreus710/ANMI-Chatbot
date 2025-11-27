@@ -8,7 +8,6 @@ const Footer: React.FC<FooterProps> = ({ onAboutClick }) => {
     return (
         <footer className="bg-white dark:bg-cardDark border-t border-gray-200 dark:border-gray-700 py-4 px-4">
             <div className="max-w-4xl mx-auto">
-                {/* Links */}
                 <div className="flex flex-wrap items-center justify-center gap-4 text-sm mb-3">
                     <button
                         onClick={onAboutClick}
@@ -17,7 +16,7 @@ const Footer: React.FC<FooterProps> = ({ onAboutClick }) => {
                         Sobre ANMI
                     </button>
                     <span className="text-gray-300 dark:text-gray-600">•</span>
-                    <a href="#" className="text-textLight dark:text-gray-400 hover:text-primary transition-colors">
+                    <a href="#" className="text-primary hover:text-secondary transition-colors font-medium">
                         Privacidad y Ética
                     </a>
                     <span className="text-gray-300 dark:text-gray-600">•</span>
@@ -25,19 +24,17 @@ const Footer: React.FC<FooterProps> = ({ onAboutClick }) => {
                         href="https://www.gob.pe/minsa"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-textLight dark:text-gray-400 hover:text-primary transition-colors"
+                        className="text-primary hover:text-secondary transition-colors font-medium"
                     >
                         MINSA Perú
                     </a>
                 </div>
 
-                {/* Disclaimer */}
                 <p className="text-xs text-center text-gray-500 dark:text-gray-400">
                     ANMI es una herramienta de apoyo educativo basada en las recomendaciones del Ministerio de Salud del Perú (MINSA).
                     No reemplaza la consulta con un profesional de la salud.
                 </p>
 
-                {/* Copyright */}
                 <p className="text-xs text-center text-gray-400 dark:text-gray-500 mt-2">
                     © 2024 ANMI - Nutrición Infantil Perú
                 </p>

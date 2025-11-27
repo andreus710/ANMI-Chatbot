@@ -33,43 +33,16 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onStartChat }) => {
     return (
         <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-br from-bgLight to-white dark:from-bgDark dark:to-gray-900">
             <div className="w-full max-w-md">
-                {/* Logo and Header */}
                 <div className="flex flex-col items-center mb-8">
                     <Logo size="2xl" />
                     <h1 className="mt-4 text-3xl font-bold text-primary text-center">
                         Bienvenido a ANMI
                     </h1>
-                    <p className="mt-2 text-center text-textLight dark:text-gray-400">
+                    <p className="mt-2 text-center text-gray-600 dark:text-gray-400">
                         Tu asistente de confianza para nutrición infantil y prevención de anemia
                     </p>
                 </div>
 
-                {/* Info Points */}
-                <div className="bg-white dark:bg-cardDark rounded-2xl p-6 shadow-lg mb-6">
-                    <p className="text-sm font-medium text-textDark dark:text-textLight mb-3">
-                        Antes de comenzar, por favor revisa nuestros términos:
-                    </p>
-                    <ul className="space-y-2 text-sm text-textDark dark:text-gray-300">
-                        <li className="flex items-start">
-                            <span className="text-secondary font-bold mr-2">•</span>
-                            La información es solo educativa
-                        </li>
-                        <li className="flex items-start">
-                            <span className="text-secondary font-bold mr-2">•</span>
-                            No reemplaza el consejo médico profesional
-                        </li>
-                        <li className="flex items-start">
-                            <span className="text-secondary font-bold mr-2">•</span>
-                            Tu privacidad está protegida
-                        </li>
-                        <li className="flex items-start">
-                            <span className="text-secondary font-bold mr-2">•</span>
-                            Los datos se manejan de forma segura
-                        </li>
-                    </ul>
-                </div>
-
-                {/* Form */}
                 <form onSubmit={handleSubmit} className="bg-white dark:bg-cardDark rounded-2xl p-6 shadow-lg space-y-4">
                     <Input
                         type="number"
@@ -106,7 +79,6 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onStartChat }) => {
                     </Button>
                 </form>
 
-                {/* Footer Note */}
                 <p className="mt-6 text-xs text-center text-gray-400">
                     <strong className="text-alertRed">Importante:</strong> ANMI es una herramienta de apoyo educativo y{' '}
                     <em className="text-primary">no reemplaza bajo ninguna circunstancia</em> la consulta con un profesional de la salud.
