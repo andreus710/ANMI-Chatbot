@@ -1,8 +1,7 @@
-
 export interface Message {
   id: string;
-  sender: 'user' | 'bot';
-  text: string;
+  role: "user" | "assistant";
+  content: string;
   timestamp: Date;
 }
 
