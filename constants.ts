@@ -142,7 +142,8 @@ export const PROJECT_INTRODUCTION_TEXT = `
   </ul>
   
   <p class="text-sm text-gray-500 italic mt-6 text-center">
-    <strong class="text-alertRed font-bold">Importante:</strong> ANMI es una herramienta de apoyo educativo y <em class="text-primary">no reemplaza bajo ninguna circunstancia la consulta, diagnóstico o tratamiento de un profesional de la salud</em> como un pediatra o nutricionista. Siempre busca el consejo de un experto para decisiones médicas específicas.
+    <strong class="text-alertRed font-bold">Importante:</strong> .ANMI es una herramienta de apoyo educativo y <em class="text-primary">no reemplaza bajo ninguna circunstancia la consulta, diagnóstico o tratamiento de un profesional de la salud</em> como un pediatra o nutricionista. Siempre busca el consejo de un experto para decisiones médicas específicas.
   </p>
 </div>
 `;
+
