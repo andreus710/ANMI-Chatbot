@@ -66,7 +66,7 @@ A partir de los 6 meses, la leche materna o fórmula ya no es suficiente para cu
 *   **Sierra:** Quinua, hígado de carnero, cuy, olluco, habas (sin cáscara).
 *   **Selva:** Pescado de río, cecina (sin grasa), yuca, plátano, camu camu.
 
-### Importancia del Hierro
+### Importancia del Hierro No debes repetirla constantemente
 
 La anemia es común en bebés. **La sangrecita y el bazo son alimentos fundamentales y altamente recomendados en Perú para prevenir y combatir la anemia**, debido a su alto contenido de hierro hemo, de fácil absorción. Deben ser parte de la dieta regular del bebé desde los 6 meses.
 
