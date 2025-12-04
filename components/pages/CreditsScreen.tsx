@@ -33,7 +33,7 @@ const CreditsScreen: React.FC<CreditsScreenProps> = ({ onClose }) => {
                         Proyecto realizado por estudiantes de la
                     </p>
                     <p className="text-xl font-semibold text-primary mb-2">
-                        Facultad de Sistemas e Informática
+                        Facultad de Ingeniería de Sistemas e Informática
                     </p>
                     <p className="text-base text-gray-600 dark:text-gray-400 font-medium">
                         Carrera de Ingeniería de Software
