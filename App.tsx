@@ -128,7 +128,12 @@ const App: React.FC = () => {
     setIsLoadingResponse(true);
 
     try {
-      const botResponseText = await generateChatResponse(text);
+      // Pasa edad y alergias del usuario al servicio
+      const botResponseText = await generateChatResponse(
+        text,
+        userProfile?.edadMeses,
+        userProfile?.alergias
+      );
       const newBotMessage: Message = {
         id: uuidv4(),
         role: 'assistant',
@@ -165,7 +170,7 @@ const App: React.FC = () => {
     } finally {
       setIsLoadingResponse(false);
     }
-  }, [currentSessionId]);
+  }, [currentSessionId, userProfile]);
 
   // Handle topic selection from menu
   const handleTopicSelect = (query: string) => {
@@ -215,7 +220,7 @@ const App: React.FC = () => {
         return (
           <div className="h-[100dvh] flex flex-col overflow-hidden relative">
             <div className="flex-1 overflow-y-auto">
-                <WelcomeScreen onStartChat={handleStartChat} />
+              <WelcomeScreen onStartChat={handleStartChat} />
             </div>
             <TermsModal isOpen={true} onAccept={handleTermsAccept} />
           </div>
@@ -224,10 +229,10 @@ const App: React.FC = () => {
       case 'chat':
         return userProfile ? (
           <div className="h-[100dvh] flex flex-col overflow-hidden">
-            <Header 
-                onMenuClick={() => setIsMenuOpen(true)} 
-                isDarkMode={isDarkMode}
-                onToggleTheme={toggleTheme}
+            <Header
+              onMenuClick={() => setIsMenuOpen(true)}
+              isDarkMode={isDarkMode}
+              onToggleTheme={toggleTheme}
             />
             {/* Flex-1 ensures chat takes all remaining space, overflow-hidden keeps scroll internal */}
             <div className="flex-1 overflow-hidden relative flex flex-col min-h-0">
@@ -245,7 +250,7 @@ const App: React.FC = () => {
         return (
           <div className="h-[100dvh] flex flex-col overflow-hidden">
             <div className="flex-1 overflow-y-auto">
-                <AboutScreen onClose={handleAboutClose} />
+              <AboutScreen onClose={handleAboutClose} />
             </div>
           </div>
         );

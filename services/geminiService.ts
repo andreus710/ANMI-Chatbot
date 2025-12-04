@@ -4,7 +4,11 @@ import { BDADMI_TEXT, SYSTEM_INSTRUCTION, EMERGENCY_KEYWORDS } from '../constant
 // Initialize Gemini API client
 // The API key is injected via vite.config.ts define from the .env file
 
-export const generateChatResponse = async (userMessage: string): Promise<string> => {
+export const generateChatResponse = async (
+  userMessage: string,
+  edadMeses?: number,
+  alergias?: string
+): Promise<string> => {
   // Check for emergency keywords first, before calling Gemini
   const lowerCaseMessage = userMessage.toLowerCase();
   for (const keyword of EMERGENCY_KEYWORDS) {
@@ -29,7 +33,15 @@ export const generateChatResponse = async (userMessage: string): Promise<string>
     // Create a new GoogleGenAI instance right before making an API call
     const ai = new GoogleGenAI({ apiKey: apiKey });
 
-    const prompt = `CONTEXTO: ${BDADMI_TEXT}\n\nPREGUNTA: ${userMessage}`;
+    // Construir el prompt incluyendo edad y alergias si están disponibles
+    let datosExtra = '';
+    if (edadMeses) {
+      datosExtra += `Edad del bebé: ${edadMeses} meses.\n`;
+    }
+    if (alergias) {
+      datosExtra += `Alergias: ${alergias}.\n`;
+    }
+    const prompt = `CONTEXTO: ${BDADMI_TEXT}\n${datosExtra}\nPREGUNTA: ${userMessage}`;
 
     const response: GenerateContentResponse = await ai.models.generateContent({
       model: MODEL_NAME,

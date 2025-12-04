@@ -1,6 +1,7 @@
 import React from 'react';
 import { Message } from '../../types';
 import { Bot, User } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
 
 interface ChatMessageProps {
     message: Message;
@@ -25,7 +26,13 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
                     ? 'bg-white dark:bg-cardDark text-textDark dark:text-textLight rounded-tl-none shadow-sm border border-gray-100 dark:border-gray-700'
                     : 'bg-primary text-white rounded-tr-none shadow-md'
                     }`}>
-                    <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
+                    {isBot ? (
+                        <div className="text-sm leading-relaxed whitespace-pre-wrap">
+                            <ReactMarkdown>{message.content}</ReactMarkdown>
+                        </div>
+                    ) : (
+                        <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
+                    )}
                     <span className={`text-[10px] mt-1 block ${isBot ? 'text-gray-400' : 'text-primary-100'
                         }`}>
                         {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
