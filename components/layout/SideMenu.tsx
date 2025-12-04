@@ -12,6 +12,7 @@ interface SideMenuProps {
     onTopicSelect: (topic: string) => void;
     chatSessions: ChatSession[];
     onSelectSession: (sessionId: string) => void;
+    onPrivacyClick?: () => void;
 }
 
 const SideMenu: React.FC<SideMenuProps> = ({
@@ -21,6 +22,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
     onTopicSelect,
     chatSessions,
     onSelectSession,
+    onPrivacyClick,
 }) => {
     const menuTopics = [
         { id: 'conceptos', label: 'Conceptos Básicos de Nutrición', icon: '📚', query: 'Explícame los conceptos básicos de nutrición infantil para bebés de 6-12 meses' },
@@ -37,6 +39,12 @@ const SideMenu: React.FC<SideMenuProps> = ({
     const handleNewConversation = () => {
         onNewConversation();
         onClose();
+    };
+
+    const handlePrivacy = () => {
+        if (onPrivacyClick) {
+            onPrivacyClick();
+        }
     };
 
     return (
@@ -129,7 +137,10 @@ const SideMenu: React.FC<SideMenuProps> = ({
                     {chatSessions.length > 0 && <div className="border-t border-gray-200 dark:border-gray-700 mx-6"></div>}
 
                     <div className="p-6 space-y-2">
-                        <button className="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <button 
+                            onClick={handlePrivacy}
+                            className="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                        >
                             <span className="flex items-center space-x-3">
                                 <span className="text-xl">🔒</span>
                                 <span className="text-sm font-medium text-textDark dark:text-textLight">

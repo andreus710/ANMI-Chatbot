@@ -8,6 +8,8 @@ import LoadingScreen from './components/screens/LoadingScreen';
 import WelcomeScreen from './components/screens/WelcomeScreen';
 import ChatScreen from './components/screens/ChatScreen';
 import AboutScreen from './components/pages/AboutScreen';
+import CreditsScreen from './components/pages/CreditsScreen';
+import PrivacyScreen from './components/pages/PrivacyScreen';
 
 // Layout
 import Header from './components/layout/Header';
@@ -17,7 +19,7 @@ import Footer from './components/layout/Footer';
 // Modals
 import TermsModal from './components/modals/TermsModal';
 
-type AppScreen = 'loading' | 'welcome' | 'terms' | 'chat' | 'about';
+type AppScreen = 'loading' | 'welcome' | 'terms' | 'chat' | 'about' | 'credits' | 'privacy';
 
 const App: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<AppScreen>('loading');
@@ -188,13 +190,23 @@ const App: React.FC = () => {
     setIsMenuOpen(false);
   };
 
-  // Handle about screen
+  // Navigation Handlers
   const handleAboutClick = () => {
     setCurrentScreen('about');
     setIsMenuOpen(false);
   };
 
-  const handleAboutClose = () => {
+  const handleCreditsClick = () => {
+    setCurrentScreen('credits');
+    setIsMenuOpen(false);
+  };
+
+  const handlePrivacyClick = () => {
+    setCurrentScreen('privacy');
+    setIsMenuOpen(false);
+  };
+
+  const handleScreenClose = () => {
     setCurrentScreen(userProfile ? 'chat' : 'welcome');
   };
 
@@ -202,7 +214,6 @@ const App: React.FC = () => {
   const currentMessages = chatSessions.find(s => s.id === currentSessionId)?.messages || [];
 
   // Render different screens
-  // We use h-[100dvh] (dynamic viewport height) to ensure full screen fit on mobile
   const renderScreen = () => {
     switch (currentScreen) {
       case 'loading':
@@ -210,16 +221,22 @@ const App: React.FC = () => {
 
       case 'welcome':
         return (
-          <div className="h-[100dvh] flex flex-col overflow-y-auto">
+          <div className="h-[100dvh] flex flex-col overflow-hidden bg-gradient-to-br from-bgLight to-white dark:from-bgDark dark:to-gray-900">
+            {/* The WelcomeScreen now is flex-1, filling remaining space and centering content */}
             <WelcomeScreen onStartChat={handleStartChat} />
-            <Footer onAboutClick={handleAboutClick} />
+            {/* Footer remains at the bottom naturally via flex column layout */}
+            <Footer 
+                onAboutClick={handleAboutClick} 
+                onCreditsClick={handleCreditsClick}
+                onPrivacyClick={handlePrivacyClick}
+            />
           </div>
         );
 
       case 'terms':
         return (
           <div className="h-[100dvh] flex flex-col overflow-hidden relative">
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1 overflow-hidden flex flex-col">
               <WelcomeScreen onStartChat={handleStartChat} />
             </div>
             <TermsModal isOpen={true} onAccept={handleTermsAccept} />
@@ -234,7 +251,6 @@ const App: React.FC = () => {
               isDarkMode={isDarkMode}
               onToggleTheme={toggleTheme}
             />
-            {/* Flex-1 ensures chat takes all remaining space, overflow-hidden keeps scroll internal */}
             <div className="flex-1 overflow-hidden relative flex flex-col min-h-0">
               <ChatScreen
                 userProfile={userProfile}
@@ -250,7 +266,25 @@ const App: React.FC = () => {
         return (
           <div className="h-[100dvh] flex flex-col overflow-hidden">
             <div className="flex-1 overflow-y-auto">
-              <AboutScreen onClose={handleAboutClose} />
+              <AboutScreen onClose={handleScreenClose} />
+            </div>
+          </div>
+        );
+
+      case 'credits':
+        return (
+          <div className="h-[100dvh] flex flex-col overflow-hidden">
+            <div className="flex-1 overflow-y-auto">
+              <CreditsScreen onClose={handleScreenClose} />
+            </div>
+          </div>
+        );
+
+      case 'privacy':
+        return (
+          <div className="h-[100dvh] flex flex-col overflow-hidden">
+            <div className="flex-1 overflow-y-auto">
+              <PrivacyScreen onClose={handleScreenClose} />
             </div>
           </div>
         );
@@ -264,8 +298,8 @@ const App: React.FC = () => {
     <>
       {renderScreen()}
 
-      {/* Side Menu - Available in chat and about screens */}
-      {(currentScreen === 'chat' || currentScreen === 'about') && (
+      {/* Side Menu - Available in chat, about, credits and privacy screens */}
+      {(currentScreen === 'chat' || currentScreen === 'about' || currentScreen === 'credits' || currentScreen === 'privacy') && (
         <SideMenu
           isOpen={isMenuOpen}
           onClose={() => setIsMenuOpen(false)}
@@ -273,6 +307,7 @@ const App: React.FC = () => {
           onTopicSelect={handleTopicSelect}
           chatSessions={chatSessions}
           onSelectSession={handleSelectSession}
+          onPrivacyClick={handlePrivacyClick}
         />
       )}
     </>

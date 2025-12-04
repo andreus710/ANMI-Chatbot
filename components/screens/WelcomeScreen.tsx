@@ -31,9 +31,9 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onStartChat }) => {
     };
 
     return (
-        <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-br from-bgLight to-white dark:from-bgDark dark:to-gray-900">
+        <div className="flex-1 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-bgLight to-white dark:from-bgDark dark:to-gray-900 w-full">
             <div className="w-full max-w-md">
-                <div className="flex flex-col items-center mb-8">
+                <div className="flex flex-col items-center mb-6 md:mb-8">
                     <Logo size="2xl" />
                     <h1 className="mt-4 text-3xl font-bold text-primary text-center">
                         Bienvenido a ANMI
